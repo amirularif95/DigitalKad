@@ -6,7 +6,7 @@ export default function WeddingHero({ recipient, focusRef }) {
   return <header className="wedding-hero" id="utama" data-nav-section tabIndex={-1}>
     <FloralDecoration eager />
     <div className="hero-content">
-      <p className="eyebrow">{wedding.wording.title}</p>
+      <p className="eyebrow">{wedding.wording.coverTitle}</p>
       <p className="hero-date">{eventDateNumeric}</p>
       <Ornament />
       <p className="bismillah" lang="ar" dir="rtl">{wedding.wording.bismillah}</p>
