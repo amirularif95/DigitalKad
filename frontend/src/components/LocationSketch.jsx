@@ -13,10 +13,6 @@ export default function LocationSketch() {
       <img className="location-map" src={import.meta.env.BASE_URL + 'images/sayong-map.svg'}
         width="700" height="510"
         alt="Peta berskala 500 meter dengan pin Dewan MPKK Sayong Lembah, Sungai Perak dan Jambatan Sultan Abdul Jalil Shah." />
-      <figcaption>
-        Pin dewan mengikut Google Maps.{' '}
-        <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a>
-      </figcaption>
     </figure>
     <div className="action-row">
       <a className="button button-outline" href={googleMapsUrl} target="_blank" rel="noopener noreferrer"><MapPin size={17} /> Google Maps</a>
