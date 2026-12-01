@@ -16,7 +16,7 @@ export default function OpeningScreen({ recipient, onOpen }) {
       </div>
       <div className="cover-content">
         <Monogram label={wedding.groomName[0] + ' · ' + wedding.brideName[0]} />
-        <p className="eyebrow cover-title">{wedding.wording.title}</p>
+        <p className="eyebrow cover-title">{wedding.wording.coverTitle}</p>
         <h1 className="cover-names" id="cover-title" aria-label={couple}>
           <span>{wedding.groomName}</span><span className="cover-amp">&amp;</span><span>{wedding.brideName}</span>
         </h1>

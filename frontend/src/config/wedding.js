@@ -21,6 +21,7 @@ export const wedding = Object.freeze({
   features: { rsvp: true, guestbook: true, music: true, sharing: true },
   wording: {
     title: 'Jemputan Majlis Perkahwinan',
+    coverTitle: 'WALIMATUL URUS',
     bismillah: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ',
     greeting: 'Assalamualaikum Warahmatullahi Wabarakatuh',
     invitation: 'Dengan penuh kesyukuran ke hadrat Allah SWT, kami dengan sukacitanya menjemput Tuan/Puan/Encik/Cik ke majlis perkahwinan kami.',
