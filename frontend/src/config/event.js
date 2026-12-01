@@ -49,8 +49,20 @@ export function publicInvitationUrl(currentUrl) {
   return url.origin + url.pathname
 }
 
-export const shareText = 'Assalamualaikum. Dengan penuh kesyukuran, kami menjemput anda ke Majlis Perkahwinan '
-  + couple + ' pada ' + wedding.eventDay + ', ' + eventDateText + ' di ' + wedding.venueName + ', ' + wedding.venueAddress + '.'
+export function invitationShareText(currentUrl) {
+  return [
+    '❤️ UNDANGAN Walimatulurus ❤️',
+    '',
+    'Assalamualaikum wbt & Salam Sejahtera,',
+    'Tajul Hasnan Bin Mohd Nordin\n&\nWan NoorHayati Binti Wan Shamsudin',
+    "Dengan penuh kesyukuran, kami menjemput Dato' | Datin | Tuan | Puan | Encik | Cik seisi keluarga hadir ke majlis perkahwinan anakanda kami",
+    couple,
+    '🗓️ ' + eventDateText + '\n📍 ' + wedding.venueName,
+    'Mohon kepada tetamu yang hadir untuk *menjawab RSVP*.',
+    publicInvitationUrl(currentUrl),
+    '#AmirulxAzreen',
+  ].join('\n\n')
+}
 
 const icsEscape = (value) => value.replace(/\\/g, '\\\\').replace(/\r?\n/g, '\\n').replace(/[;,]/g, '\\$&')
 const icsTime = (date) => date.toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z')

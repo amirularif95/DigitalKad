@@ -59,8 +59,8 @@ export default function RSVPForm({ recipient }) {
     <h2 id="rsvp-title">Pengesahan Kehadiran</h2>
     <p className="section-intro">Mohon sahkan kehadiran anda bagi memudahkan urusan persiapan majlis kami.</p>
     {deadlineDay && !closed && <p className="deadline-note">Tarikh tutup RSVP: {endOfDay ? formatMalaysiaDate(deadline - 1) : formatMalaysiaDate(deadline, true)}</p>}
-    {!closed && !submission.success && remaining !== undefined && <p className="deadline-note" role="status">
-      {remaining === 0 ? fullMessage : 'Baki tempat: ' + remaining + ' orang.'}
+    {!closed && !submission.success && remaining === 0 && <p className="deadline-note" role="status">
+      {fullMessage}
     </p>}
     {closed && !submission.success ? <p className="status-note" role="status">Pengesahan kehadiran telah ditutup.</p>
       : <div className="form-paper">

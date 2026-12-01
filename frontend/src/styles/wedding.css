@@ -173,7 +173,7 @@
 .contacts .action-row { margin-block-start: var(--space-2); }
 .location-section, .guestbook-section { background: var(--paper); }
 .map-card { margin: var(--space-4) auto; max-inline-size: 32rem; }
-.location-map { inline-size: 100%; block-size: auto; border: 1px solid var(--gold-line); }
+.location-map { display: block; inline-size: 100%; block-size: auto; border: 1px solid var(--gold-line); }
 .map-card figcaption { color: var(--muted); font-size: .875rem; margin-block-start: var(--space-2); }
 .deadline-note { color: var(--gold-ink); margin-block-start: var(--space-2); font-size: .95rem; }
 .form-paper {
@@ -205,7 +205,7 @@
 .sharing { margin-block-start: var(--space-4); }
 .share-options { margin-block-start: var(--space-3); }
 .share-more { display: block; min-block-size: var(--touch); margin-inline: auto; border: 0; color: var(--gold-ink); background: transparent; text-decoration: underline; font-size: .9rem; }
-.share-link { max-inline-size: 25rem; margin: var(--space-2) auto 0; }
+.share-message { max-inline-size: 25rem; margin: var(--space-2) auto 0; }
 .bottom-navigation {
   position: fixed;
   z-index: 5;
