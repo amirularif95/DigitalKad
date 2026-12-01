@@ -18,7 +18,7 @@ export const wedding = Object.freeze({
   groomPhone: null,
   bridePhone: null,
   rsvpDeadline: import.meta.env?.VITE_RSVP_CLOSE_AT || null,
-  musicFile: null,
+  musicFile: 'audio/canon-in-d.mp3',
   googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Dewan%20MPKK%20Sayong%20Lembah%20Kuala%20Kangsar%20Perak',
   wazeUrl: 'https://www.waze.com/ul?q=Dewan%20MPKK%20Sayong%20Lembah%20Kuala%20Kangsar&navigate=yes',
   maxGuests: 10,

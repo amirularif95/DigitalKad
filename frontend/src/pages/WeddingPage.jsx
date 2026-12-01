@@ -21,7 +21,7 @@ function rememberMusic(value) {
 }
 
 function prefersMusic() {
-  try { return sessionStorage.getItem(musicPreference) === 'playing' } catch { return false }
+  try { return sessionStorage.getItem(musicPreference) !== 'paused' } catch { return true }
 }
 
 export default function WeddingPage() {
@@ -67,8 +67,8 @@ export default function WeddingPage() {
     try {
       await audio.current.play()
       rememberMusic('playing')
-    } catch {
-      setMusicError(true)
+    } catch (error) {
+      if (error.name !== 'AbortError') setMusicError(true)
     }
   }
 

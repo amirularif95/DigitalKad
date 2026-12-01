@@ -136,7 +136,7 @@
   min-block-size: 33rem;
   display: grid;
   place-items: center;
-  padding: clamp(4.3rem, 11vw, 8rem) var(--gutter);
+  padding: clamp(4.3rem, 10vw, 6.5rem) var(--gutter);
 }
 .wedding-hero::after, .wedding-footer::after {
   content: '';
@@ -147,11 +147,13 @@
   pointer-events: none;
 }
 .hero-content, .footer-content { position: relative; inline-size: min(100%, 30rem); text-align: center; }
-.hero-content > .ornament { margin-block: var(--space-3); }
+.hero-content { inline-size: min(100%, 35rem); container-type: inline-size; }
+.hero-content > .ornament { inline-size: 5.75rem; margin-block: var(--space-3) var(--space-2); }
 .hero-date { color: var(--gold-ink); font: 600 1rem/1.3 var(--font-label); letter-spacing: .16em; margin-block-start: var(--space-1); }
-.bismillah { margin: 0 auto var(--space-2); color: var(--brown); font: 400 clamp(1.5rem, 5vw, 2.1rem)/1.65 'Times New Roman', serif; }
+.bismillah { margin-block-end: var(--space-2); color: var(--brown); font: 400 clamp(1.6rem, 5vw, 2.4rem)/1.4 'Amiri', 'Times New Roman', serif; }
+.hero-title { color: var(--gold-ink); font: 600 clamp(1.15rem, 4.8vw, 1.7rem)/1.15 var(--font-heading); letter-spacing: .16em; }
 .personal-recipient { font-style: italic; color: var(--gold-ink); margin-block-end: var(--space-3); overflow-wrap: anywhere; }
-.invitation-copy { max-inline-size: 27rem; margin-inline: auto; }
+.invitation-copy { max-inline-size: 26rem; margin-inline: auto; font-size: clamp(.93rem, .85rem + .4vw, 1.05rem); text-wrap: balance; }
 .hero-hosts, .hero-names {
   display: grid;
   gap: .125em;
@@ -161,9 +163,10 @@
   line-height: 1.2;
   text-wrap: balance;
 }
-.hero-hosts { font-size: clamp(1rem, 4.6vw, 1.35rem); margin-block: var(--space-3) var(--space-4); }
-.hero-names { font-size: clamp(1.05rem, 5.3vw, 1.75rem); margin-block: var(--space-4) var(--space-2); }
+.hero-hosts { font-size: clamp(1.06rem, 4.8vw, 1.5rem); margin-block: var(--space-4); }
+.hero-names { font-size: clamp(1.05rem, 5.3vw, 1.75rem); font-size: clamp(1rem, 5.9cqi, 2.05rem); color: var(--ink); }
 .hero-ampersand { color: var(--gold-ink); font-size: .8em; }
+.hero-names .hero-ampersand { font: 400 .95em/1 var(--font-script); }
 .footer-names { font-size: clamp(3rem, 11vw, 5.2rem); line-height: 1.02; color: var(--brown); padding-inline: .15em; }
 .countdown-section { background: var(--sage-wash); padding: var(--space-5) var(--gutter); text-align: center; border-block: 1px solid var(--gold-fine); }
 .countdown { display: flex; justify-content: center; gap: 0; margin-block-start: var(--space-3); }
@@ -229,6 +232,7 @@
 .footer-content > p { margin-block-start: var(--space-3); }
 .footer-content .closing-prayer { font-style: italic; }
 .sharing { margin-block-start: var(--space-4); }
+.music-credit { color: var(--muted); font-size: .85rem; }
 .bottom-navigation {
   position: fixed;
   z-index: 5;
@@ -271,7 +275,7 @@
   .cover-date { margin-block-end: var(--space-4); }
   .cover-corner { opacity: .63; }
   .cover-card .floral { opacity: .91; }
-  .wedding-hero { --floral-size: 31%; padding-block: 5.5rem; }
+  .wedding-hero { --floral-size: 31%; padding-block: clamp(3.8rem, 15vw, 5.5rem); }
   .guestbook-entries { grid-template-columns: 1fr; }
 }
 @media (max-height: 34rem) and (orientation: landscape) {
