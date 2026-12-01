@@ -16,11 +16,6 @@ export default function Footer() {
         <a className="button button-outline" href={'https://wa.me/?text=' + encodeURIComponent(invitationShareText())}
           target="_blank" rel="noopener noreferrer"><Share2 size={17} /> Kongsi Jemputan</a>
       </div>}
-      {wedding.features.music && wedding.musicFile && <p className="music-credit">
-        Canon in D oleh Johann Pachelbel. Rakaman oleh{' '}
-        <a href="https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100301">Kevin MacLeod (Incompetech)</a>{' '}
-        (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).
-      </p>}
     </div>
   </footer>
 }
