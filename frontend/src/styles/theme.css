@@ -1,0 +1,38 @@
+:root {
+  color-scheme: light;
+  --ivory: #fff9ef;
+  --cream: #f8f1e7;
+  --paper: #faf3e6;
+  --white-paper: #fffbf2;
+  --champagne: #c9a66b;
+  --gold: #a77d42;
+  --gold-ink: #7b582e;
+  --gold-line: #cfb98d;
+  --gold-fine: #e5d5b4;
+  --brown: #634b35;
+  --ink: #4c3727;
+  --muted: #71604e;
+  --blush: #e8b5be;
+  --sage: #a8b59a;
+  --sage-wash: #edf0e4;
+  --olive: #424737;
+  --olive-dark: #303527;
+  --danger: #852e34;
+  --success: #43553b;
+  --font-body: 'Playfair Display', Georgia, serif;
+  --font-heading: 'Cormorant Garamond', 'Times New Roman', serif;
+  --font-script: 'Great Vibes', 'Segoe Script', cursive;
+  --font-label: 'Cormorant Garamond', Georgia, serif;
+  --space-1: .4rem;
+  --space-2: .75rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2rem;
+  --space-6: 3rem;
+  --section-space: clamp(3.1rem, 8vw, 6.2rem);
+  --gutter: clamp(1rem, 4.3vw, 3.25rem);
+  --content-width: 54rem;
+  --touch: 2.75rem;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --paper-grain: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.79' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23816547' opacity='.16' filter='url(%23n)' d='M0 0h160v160H0z'/%3E%3C/svg%3E");
+}
