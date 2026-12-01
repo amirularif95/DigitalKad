@@ -1,10 +1,10 @@
 const flower = import.meta.env.BASE_URL + 'images/floral.webp'
 
-export default function FloralDecoration({ eager = false }) {
+export default function FloralDecoration() {
   return <div className="floral-decoration" aria-hidden="true">
     {['top', 'bottom'].map((position) => <img
       className={'floral floral--' + position} key={position} src={flower} alt=""
-      width="900" height="900" loading={eager ? 'eager' : 'lazy'} decoding="async"
+      width="900" height="900"
     />)}
   </div>
 }

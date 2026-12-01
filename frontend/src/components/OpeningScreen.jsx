@@ -9,7 +9,7 @@ export default function OpeningScreen({ recipient, onOpen }) {
   return <m.div className="opening" initial={{ opacity: 1 }} exit={{ opacity: 0 }}
     transition={{ duration: reducedMotion ? 0 : 0.48, ease: 'easeInOut' }}>
     <main className="cover-card" aria-labelledby="cover-title">
-      <FloralDecoration eager />
+      <FloralDecoration />
       <div className="cover-border" aria-hidden="true">
         {['top-left', 'top-right', 'bottom-left', 'bottom-right'].map((corner) =>
           <span key={corner} className={'cover-corner cover-corner--' + corner} />)}

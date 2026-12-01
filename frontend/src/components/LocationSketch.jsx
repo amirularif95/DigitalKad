@@ -11,7 +11,7 @@ export default function LocationSketch() {
     <p className="section-intro">{wedding.venueName}, {wedding.venueAddress}</p>
     <figure className="map-card">
       <img className="location-map" src={import.meta.env.BASE_URL + 'images/sayong-map.svg'}
-        width="700" height="510" loading="lazy" decoding="async"
+        width="700" height="510"
         alt="Peta berskala 500 meter dengan pin Dewan MPKK Sayong Lembah, Sungai Perak dan Jambatan Sultan Abdul Jalil Shah." />
       <figcaption>
         Pin dewan mengikut Google Maps.{' '}

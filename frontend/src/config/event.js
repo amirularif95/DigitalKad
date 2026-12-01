@@ -17,9 +17,9 @@ export function formatMalaysiaDate(value, includeTime = false) {
 }
 
 export function formatEventTime(time) {
-  return new Intl.DateTimeFormat('ms-MY', {
-    hour: 'numeric', minute: '2-digit', timeZone: wedding.timezone,
-  }).format(weddingDateTime(time))
+  return new Intl.DateTimeFormat('en-US', {
+    hour: 'numeric', minute: '2-digit', hour12: true, timeZone: wedding.timezone,
+  }).format(weddingDateTime(time)).replace(':', '.').replace(/\s+/g, '').toLowerCase()
 }
 
 export function countdownParts(target, now = Date.now()) {

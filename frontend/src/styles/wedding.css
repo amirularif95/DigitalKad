@@ -149,21 +149,20 @@
 .hero-content, .footer-content { position: relative; inline-size: min(100%, 30rem); text-align: center; }
 .hero-content > .ornament { margin-block: var(--space-3); }
 .hero-date { color: var(--gold-ink); font: 600 1rem/1.3 var(--font-label); letter-spacing: .16em; margin-block-start: var(--space-1); }
-.bismillah { margin: var(--space-4) auto var(--space-2); color: var(--brown); font: 400 clamp(1.5rem, 5vw, 2.1rem)/1.65 'Times New Roman', serif; }
-.hero-greeting { color: var(--brown); font-weight: 600; margin-block-end: var(--space-2); }
+.bismillah { margin: 0 auto var(--space-2); color: var(--brown); font: 400 clamp(1.5rem, 5vw, 2.1rem)/1.65 'Times New Roman', serif; }
 .personal-recipient { font-style: italic; color: var(--gold-ink); margin-block-end: var(--space-3); overflow-wrap: anywhere; }
 .invitation-copy { max-inline-size: 27rem; margin-inline: auto; }
 .hero-hosts, .hero-names {
   display: grid;
-  gap: .15em;
+  gap: .125em;
   color: var(--brown);
   font-family: var(--font-heading);
   font-weight: 600;
-  line-height: 1.15;
+  line-height: 1.2;
   text-wrap: balance;
 }
-.hero-hosts { font-size: clamp(1.15rem, 3.2vw, 1.45rem); margin-block-end: var(--space-4); }
-.hero-names { font-size: clamp(1.7rem, 5vw, 2.5rem); margin-block: var(--space-4) var(--space-2); }
+.hero-hosts { font-size: clamp(1rem, 4.6vw, 1.35rem); margin-block: var(--space-3) var(--space-4); }
+.hero-names { font-size: clamp(1.05rem, 5.3vw, 1.75rem); margin-block: var(--space-4) var(--space-2); }
 .hero-ampersand { color: var(--gold-ink); font-size: .8em; }
 .footer-names { font-size: clamp(3rem, 11vw, 5.2rem); line-height: 1.02; color: var(--brown); padding-inline: .15em; }
 .countdown-section { background: var(--sage-wash); padding: var(--space-5) var(--gutter); text-align: center; border-block: 1px solid var(--gold-fine); }

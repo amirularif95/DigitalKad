@@ -62,7 +62,6 @@ textarea { resize: vertical; }
 .form-fields { display: grid; gap: var(--space-3); }
 .form-fields > .button { justify-self: start; }
 .form-fields small { display: block; margin-block-start: var(--space-1); color: var(--muted); font-size: .875rem; }
-.form-fields .optional { color: var(--muted); font-size: .9em; }
 .form-feedback:not(:empty) { margin-block-start: var(--space-3); }
 .form-error { color: var(--danger); }
 .form-success { display: flex; gap: var(--space-2); align-items: flex-start; color: var(--success); }

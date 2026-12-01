@@ -47,7 +47,6 @@ export default function RSVPForm({ recipient }) {
     if (isAttending && guestCount > maxGuests) return submission.invalid('Sila pilih bilangan tetamu mengikut baki tempat.')
     const submitted = await submission.submit({
       guest_name: name, attendance: isAttending, guest_count: isAttending ? guestCount : 0,
-      message: data.get('message').trim() || null,
     }, isAttending
       ? 'Terima kasih atas pengesahan kehadiran anda. Semoga dipermudahkan segala urusan dan kami menantikan kehadiran anda.'
       : 'Terima kasih kerana memaklumkan kepada kami. Kami amat menghargai doa restu anda.')
@@ -82,10 +81,6 @@ export default function RSVPForm({ recipient }) {
               </select>
               <small id="guest-count-help">Termasuk diri anda.</small>
             </label>}
-            <label>Ucapan dan Doa <span className="optional">(pilihan)</span>
-              <textarea name="message" rows={3} maxLength={500} aria-describedby="rsvp-message-help" />
-              <small id="rsvp-message-help">Ucapan ini hanya dapat dibaca oleh pihak pengantin.</small>
-            </label>
             <SubmitButton busy={submission.busy} disabled={attendance === 'yes' && maxGuests === 0}>Hantar Pengesahan</SubmitButton>
           </fieldset>
         </form>}
