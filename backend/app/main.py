@@ -69,9 +69,7 @@ class APIProtection:
 
 
 settings = get_settings()
-development = settings.environment == 'development'
-app = FastAPI(title='DigitalKad API', docs_url='/docs' if development else None,
-              openapi_url='/openapi.json' if development else None, redoc_url=None)
+app = FastAPI(title='DigitalKad API', docs_url=None, openapi_url=None, redoc_url=None)
 app.add_middleware(APIProtection)
 app.add_middleware(CORSMiddleware, allow_origins=settings.origins,
                    allow_methods=['GET', 'POST', 'PATCH', 'DELETE'],

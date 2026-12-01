@@ -1,4 +1,4 @@
-import { defineConfig, loadEnv } from 'vite'
+import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
 function validatePublicKeys(env) {
@@ -14,14 +14,14 @@ function validatePublicKeys(env) {
   }
 }
 
-export default defineConfig(({ command, mode }) => {
-  validatePublicKeys(loadEnv(mode, process.cwd()))
+export default defineConfig(() => {
+  validatePublicKeys(process.env)
   const site = process.env.PUBLIC_SITE_URL
-  const base = command === 'build' ? (process.env.PAGES_BASE_PATH || '/') : '/'
+  const base = process.env.PAGES_BASE_PATH || '/'
   const sharingMetadata = {
     name: 'invitation-sharing-metadata',
     transformIndexHtml(html) {
-      if (!site || command !== 'build') return html
+      if (!site) return html
       const publicUrl = new URL(site.replace(/\/+$/, '') + '/').href
       const imageUrl = new URL('images/share.jpg', publicUrl).href
       return html.replace(/(<meta property="og:image" content=")[^"]+"/, '$1' + imageUrl + '"')
@@ -31,6 +31,6 @@ export default defineConfig(({ command, mode }) => {
   return {
     plugins: [react(), sharingMetadata],
     base,
-    server: { host: 'localhost', port: 5173 },
+    envDir: false,
   }
 })

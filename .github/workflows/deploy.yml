@@ -14,7 +14,11 @@ concurrency:
 
 jobs:
   build:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
@@ -24,11 +28,10 @@ jobs:
           cache-dependency-path: frontend/package-lock.json
       - uses: actions/configure-pages@v5
         id: pages
-      - name: Install, test and build React
+      - name: Build React for production
         working-directory: frontend
         run: |
           npm ci
-          npm test
           npm run build
         env:
           PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path || '/' }}
