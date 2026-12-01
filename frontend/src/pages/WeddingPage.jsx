@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { AnimatePresence, domAnimation, LazyMotion, MotionConfig } from 'framer-motion'
 import { Volume2, VolumeX } from 'lucide-react'
 import BottomNavigation from '../components/BottomNavigation.jsx'
@@ -30,6 +30,7 @@ export default function WeddingPage() {
   const [playing, setPlaying] = useState(false)
   const [musicError, setMusicError] = useState(false)
   const [recipient] = useState(() => recipientFromSearch(window.location.search))
+  const invitationPage = useRef(null)
   const heroHeading = useRef(null)
   const audio = useRef(null)
 
@@ -41,6 +42,23 @@ export default function WeddingPage() {
     const previous = document.body.style.overflow
     document.body.style.overflow = 'hidden'
     return () => { document.body.style.overflow = previous }
+  }, [covered])
+
+  useEffect(() => {
+    if (covered || !invitationPage.current || !('IntersectionObserver' in window)
+      || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+    const observer = new IntersectionObserver((entries) => {
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting) continue
+        target.setAttribute('data-revealed', '')
+        observer.unobserve(target)
+      }
+    }, { rootMargin: '0px 0px -48px 0px' })
+
+    invitationPage.current.querySelectorAll('.invitation > *, .wedding-footer')
+      .forEach((section) => observer.observe(section))
+    return () => observer.disconnect()
   }, [covered])
 
   async function playMusic() {
@@ -68,7 +86,7 @@ export default function WeddingPage() {
 
   return <LazyMotion features={domAnimation} strict>
     <MotionConfig reducedMotion="user">
-      {opened && <div className="wedding-page" inert={covered || undefined}>
+      {opened && <div className="wedding-page" ref={invitationPage} inert={covered || undefined}>
         <main className="invitation">
           <WeddingHero recipient={recipient} focusRef={heroHeading} />
           <Countdown />

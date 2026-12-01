@@ -153,8 +153,19 @@
 .hero-greeting { color: var(--brown); font-weight: 600; margin-block-end: var(--space-2); }
 .personal-recipient { font-style: italic; color: var(--gold-ink); margin-block-end: var(--space-3); overflow-wrap: anywhere; }
 .invitation-copy { max-inline-size: 27rem; margin-inline: auto; }
-.hero-names, .footer-names { font-size: clamp(3rem, 11vw, 5.2rem); line-height: 1.02; color: var(--brown); padding-inline: .15em; }
-.hero-names { margin-block: var(--space-4) var(--space-2); }
+.hero-hosts, .hero-names {
+  display: grid;
+  gap: .15em;
+  color: var(--brown);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+.hero-hosts { font-size: clamp(1.15rem, 3.2vw, 1.45rem); margin-block-end: var(--space-4); }
+.hero-names { font-size: clamp(1.7rem, 5vw, 2.5rem); margin-block: var(--space-4) var(--space-2); }
+.hero-ampersand { color: var(--gold-ink); font-size: .8em; }
+.footer-names { font-size: clamp(3rem, 11vw, 5.2rem); line-height: 1.02; color: var(--brown); padding-inline: .15em; }
 .countdown-section { background: var(--sage-wash); padding: var(--space-5) var(--gutter); text-align: center; border-block: 1px solid var(--gold-fine); }
 .countdown { display: flex; justify-content: center; gap: 0; margin-block-start: var(--space-3); }
 .countdown div { display: flex; flex-direction: column-reverse; justify-content: start; gap: .1rem; min-inline-size: clamp(3.95rem, 15vw, 7rem); padding-inline: .38rem; }
@@ -176,6 +187,22 @@
 .location-map { display: block; inline-size: 100%; block-size: auto; border: 1px solid var(--gold-line); }
 .map-card figcaption { color: var(--muted); font-size: .875rem; margin-block-start: var(--space-2); }
 .deadline-note { color: var(--gold-ink); margin-block-start: var(--space-2); font-size: .95rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .invitation > [data-revealed], .wedding-footer[data-revealed] {
+    animation: section-appear .55s cubic-bezier(.2, .75, .3, 1);
+  }
+  .rsvp-guest-count, .rsvp-section .form-feedback:not(:empty) {
+    animation: rsvp-detail-appear .24s ease-out;
+  }
+}
+@keyframes section-appear {
+  from { opacity: .6; transform: translateY(.75rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes rsvp-detail-appear {
+  from { opacity: .65; transform: translateY(.25rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
 .form-paper {
   margin: var(--space-5) auto 0;
   padding: clamp(1rem, 5vw, 2rem);
@@ -203,9 +230,6 @@
 .footer-content > p { margin-block-start: var(--space-3); }
 .footer-content .closing-prayer { font-style: italic; }
 .sharing { margin-block-start: var(--space-4); }
-.share-options { margin-block-start: var(--space-3); }
-.share-more { display: block; min-block-size: var(--touch); margin-inline: auto; border: 0; color: var(--gold-ink); background: transparent; text-decoration: underline; font-size: .9rem; }
-.share-message { max-inline-size: 25rem; margin: var(--space-2) auto 0; }
 .bottom-navigation {
   position: fixed;
   z-index: 5;

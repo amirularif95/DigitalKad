@@ -17,7 +17,7 @@ function validatePublicKeys(env) {
 export default defineConfig(() => {
   validatePublicKeys(process.env)
   const site = process.env.PUBLIC_SITE_URL
-  const base = process.env.PAGES_BASE_PATH || '/'
+  const base = (process.env.PAGES_BASE_PATH || '/').replace(/\/+$/, '') + '/'
   const sharingMetadata = {
     name: 'invitation-sharing-metadata',
     transformIndexHtml(html) {

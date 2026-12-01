@@ -74,7 +74,7 @@ export default function RSVPForm({ recipient }) {
                 <option value="no">Maaf, tidak dapat hadir</option>
               </select>
             </label>
-            {attendance === 'yes' && maxGuests > 0 && <label>Bilangan Tetamu
+            {attendance === 'yes' && maxGuests > 0 && <label className="rsvp-guest-count">Bilangan Tetamu
               <select name="guest_count" value={guestCount > maxGuests ? '' : guestCount}
                 onChange={(event) => setGuestCount(Number(event.target.value))} aria-describedby="guest-count-help" required>
                 <option value="" disabled>Pilih bilangan tetamu</option>

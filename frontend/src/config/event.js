@@ -49,17 +49,16 @@ export function publicInvitationUrl(currentUrl) {
   return url.origin + url.pathname
 }
 
-export function invitationShareText(currentUrl) {
+export function invitationShareText() {
   return [
     '❤️ UNDANGAN Walimatulurus ❤️',
-    '',
+    wedding.invitationUrl,
     'Assalamualaikum wbt & Salam Sejahtera,',
     'Tajul Hasnan Bin Mohd Nordin\n&\nWan NoorHayati Binti Wan Shamsudin',
     "Dengan penuh kesyukuran, kami menjemput Dato' | Datin | Tuan | Puan | Encik | Cik seisi keluarga hadir ke majlis perkahwinan anakanda kami",
     couple,
     '🗓️ ' + eventDateText + '\n📍 ' + wedding.venueName,
     'Mohon kepada tetamu yang hadir untuk *menjawab RSVP*.',
-    publicInvitationUrl(currentUrl),
     '#AmirulxAzreen',
   ].join('\n\n')
 }
