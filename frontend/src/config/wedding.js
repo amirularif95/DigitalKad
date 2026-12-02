@@ -1,3 +1,5 @@
+import { invitationDirectory } from './routes.js'
+
 export const wedding = Object.freeze({
   groomName: 'Amirul',
   brideName: 'Azreen',
@@ -12,7 +14,7 @@ export const wedding = Object.freeze({
   endTime: '16:00',
   venueName: 'Dewan MPKK Sayong Lembah',
   venueAddress: 'Kuala Kangsar, Perak',
-  invitationUrl: 'https://amirularif95.github.io/DigitalKad/',
+  invitationUrl: 'https://amirularif95.github.io/DigitalKad/' + invitationDirectory,
   latitude: 4.7738964,
   longitude: 100.9462777,
   groomPhone: null,

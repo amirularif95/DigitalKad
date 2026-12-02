@@ -3,7 +3,8 @@ import { createClient } from '@supabase/supabase-js'
 import { ArrowLeft, BookOpenText, Check, Download, ListChecks, LockKeyhole, LogOut, Search, Trash2, X } from 'lucide-react'
 import { Pagination } from '../components/Guestbook.jsx'
 import { FormMessage } from '../components/forms.jsx'
-import { couple, formatMalaysiaDate, publicInvitationUrl } from '../config/event.js'
+import { couple, formatMalaysiaDate } from '../config/event.js'
+import { invitationDirectory } from '../config/routes.js'
 import { downloadFile, requestApi } from '../services/api.js'
 import '../styles/admin.css'
 
@@ -67,7 +68,7 @@ function Login({ unavailable, onLogin }) {
       </fieldset>
     </form>
     <FormMessage error={unavailable ? 'Akses Supabase belum dikonfigurasi.' : error} />
-    <a className="admin-back" href={publicInvitationUrl(window.location.href)}><ArrowLeft size={16} /> Kembali ke jemputan</a>
+    <a className="admin-back" href={import.meta.env.BASE_URL + invitationDirectory + '/'}><ArrowLeft size={16} /> Kembali ke jemputan</a>
   </main>
 }
 

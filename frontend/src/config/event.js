@@ -44,11 +44,6 @@ export function getNavigationLinks(details = wedding) {
   }
 }
 
-export function publicInvitationUrl(currentUrl) {
-  const url = new URL(currentUrl)
-  return url.origin + url.pathname
-}
-
 export function invitationShareText() {
   return [
     '❤️ UNDANGAN Walimatulurus ❤️',
