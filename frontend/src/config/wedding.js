@@ -1,6 +1,4 @@
-import { invitationDirectories } from './routes.js'
-
-const shareBase = 'https://amirularif95.github.io/DigitalKad/'
+import { invitationDirectories, invitationSite } from './routes.js'
 
 export const wedding = Object.freeze({
   side: 'amirul',
@@ -20,7 +18,7 @@ export const wedding = Object.freeze({
   endTime: '16:00',
   venueName: 'Dewan MPKK Sayong Lembah',
   venueAddress: 'Kuala Kangsar, Perak',
-  invitationUrl: shareBase + invitationDirectories.amirul,
+  invitationUrl: invitationSite + invitationDirectories.amirul + '/',
   latitude: 4.7738964,
   longitude: 100.9462777,
   contacts: [],
@@ -59,7 +57,7 @@ export const azreenWedding = Object.freeze({
   endTime: '16:00',
   venueName: 'Dewan Belia Padang Rengas',
   venueAddress: 'Padang Rengas, Perak',
-  invitationUrl: shareBase + invitationDirectories.azreen,
+  invitationUrl: invitationSite + invitationDirectories.azreen + '/',
   latitude: null,
   longitude: null,
   googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Dewan%20Belia%20Padang%20Rengas',
