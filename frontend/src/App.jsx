@@ -1,5 +1,7 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
-import { adminHash, invitationDirectory } from './config/routes.js'
+import { invitationDirectories } from './config/routes.js'
+import { WeddingContext } from './config/WeddingContext.js'
+import { weddings } from './config/wedding.js'
 import WeddingPage from './pages/WeddingPage.jsx'
 
 const AdminPage = lazy(() => import('./pages/AdminPage.jsx'))
@@ -9,13 +11,17 @@ export default function App() {
   const [hash, setHash] = useState(() => window.location.hash)
   const { pathname, search } = window.location
   const route = hash.replace(/\/$/, '')
-  const admin = route === adminHash || route === '#/admin'
+  const adminSide = route === '#/admin' || route === '#/admin/amirul' ? 'amirul'
+    : route === '#/admin/azreen' ? 'azreen' : null
+  const invitationSide = pathname.slice(basePath.length).split('/')[0] === invitationDirectories.azreen ? 'azreen' : 'amirul'
+  const side = adminSide || invitationSide
+  const adminHash = '#/admin/' + side
   let redirect = ''
 
-  if (admin) {
+  if (adminSide) {
     if (pathname !== basePath || hash !== adminHash) redirect = basePath + search + adminHash
   } else if (pathname === basePath || pathname === basePath + 'index.html') {
-    redirect = basePath + invitationDirectory + '/' + search + hash
+    redirect = basePath + invitationDirectories.amirul + '/' + search + hash
   }
 
   useEffect(() => {
@@ -29,7 +35,9 @@ export default function App() {
   }, [redirect])
 
   if (redirect) return null
-  return admin
-    ? <Suspense fallback={<p className="route-loading" role="status">Memuatkan ruang pentadbir…</p>}><AdminPage /></Suspense>
-    : <WeddingPage />
+  return <WeddingContext.Provider value={weddings[side]}>
+    {adminSide
+      ? <Suspense fallback={<p className="route-loading" role="status">Memuatkan ruang pentadbir…</p>}><AdminPage key={side} /></Suspense>
+      : <WeddingPage key={side} />}
+  </WeddingContext.Provider>
 }

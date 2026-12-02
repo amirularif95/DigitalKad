@@ -1,2 +1,1 @@
-export const invitationDirectory = 'Amirul'
-export const adminHash = '#/admin/amirul'
+export const invitationDirectories = { amirul: 'Amirul', azreen: 'Azreen' }

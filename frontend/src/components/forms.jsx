@@ -1,8 +1,10 @@
 import { useRef, useState } from 'react'
 import { CheckCircle2, LoaderCircle, Send } from 'lucide-react'
+import { useWedding } from '../config/WeddingContext.js'
 import { requestApi } from '../services/api.js'
 
 export function useSubmission(path) {
+  const { apiPrefix } = useWedding()
   const submitting = useRef(false)
   const [state, setState] = useState({})
 
@@ -11,7 +13,7 @@ export function useSubmission(path) {
     submitting.current = true
     setState({ busy: true })
     try {
-      await requestApi(path, { method: 'POST', body: payload })
+      await requestApi(apiPrefix + path, { method: 'POST', body: payload })
       setState({ success })
       return true
     } catch (error) {

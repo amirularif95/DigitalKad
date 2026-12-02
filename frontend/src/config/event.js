@@ -1,13 +1,10 @@
 import { wedding } from './wedding.js'
 
-export const couple = [wedding.groomName, wedding.brideName].join(' & ')
-const eventDate = new Date(wedding.eventDate + 'T00:00:00' + wedding.utcOffset)
-export const eventDateText = new Intl.DateTimeFormat('ms-MY', {
-  day: 'numeric', month: 'long', year: 'numeric', timeZone: wedding.timezone,
-}).format(eventDate)
-export const eventDateNumeric = wedding.eventDate.split('-').reverse().join('.')
+export const coupleNames = (details) => details.brideFirst
+  ? [details.brideName, details.groomName] : [details.groomName, details.brideName]
+export const eventDateText = (details) => formatMalaysiaDate(weddingDateTime('00:00', details))
+export const eventDateNumeric = (details) => details.eventDate.split('-').reverse().join('.')
 export const weddingDateTime = (time = '00:00', details = wedding) => new Date(details.eventDate + 'T' + time + details.utcOffset)
-export const eventTarget = weddingDateTime(wedding.startTime ?? undefined).getTime()
 
 export function formatMalaysiaDate(value, includeTime = false) {
   return new Intl.DateTimeFormat('ms-MY', {
@@ -16,10 +13,10 @@ export function formatMalaysiaDate(value, includeTime = false) {
   }).format(new Date(value))
 }
 
-export function formatEventTime(time) {
+export function formatEventTime(time, details = wedding) {
   return new Intl.DateTimeFormat('en-US', {
-    hour: 'numeric', minute: '2-digit', hour12: true, timeZone: wedding.timezone,
-  }).format(weddingDateTime(time)).replace(':', '.').replace(/\s+/g, '').toLowerCase()
+    hour: 'numeric', minute: '2-digit', hour12: true, timeZone: details.timezone,
+  }).format(weddingDateTime(time, details)).replace(':', '.').replace(/\s+/g, '').toLowerCase()
 }
 
 export function countdownParts(target, now = Date.now()) {
@@ -44,17 +41,18 @@ export function getNavigationLinks(details = wedding) {
   }
 }
 
-export function invitationShareText() {
+export function invitationShareText(details) {
   return [
     '❤️ UNDANGAN Walimatulurus ❤️',
-    wedding.invitationUrl,
+    details.invitationUrl,
     'Assalamualaikum wbt & Salam Sejahtera,',
-    'Tajul Hasnan Bin Mohd Nordin\n&\nWan NoorHayati Binti Wan Shamsudin',
+    details.shareHosts,
     "Dengan penuh kesyukuran, kami menjemput Dato' | Datin | Tuan | Puan | Encik | Cik seisi keluarga hadir ke majlis perkahwinan anakanda kami",
-    couple,
-    '🗓️ ' + eventDateText + '\n📍 ' + wedding.venueName,
-    'Mohon kepada tetamu yang hadir untuk *menjawab RSVP*.',
-    '#AmirulxAzreen',
+    coupleNames(details).join(' & '),
+    '🗓️ ' + eventDateText(details) + '\n📍 ' + details.venueName,
+    details.brideFirst ? 'Mohon kepada tetamu yang hadir untuk menjawab RSVP.'
+      : 'Mohon kepada tetamu yang hadir untuk *menjawab RSVP*.',
+    details.hashtag,
   ].join('\n\n')
 }
 

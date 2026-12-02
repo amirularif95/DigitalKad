@@ -3,8 +3,9 @@ import { createClient } from '@supabase/supabase-js'
 import { ArrowLeft, BookOpenText, Check, Download, ListChecks, LockKeyhole, LogOut, Search, Trash2, X } from 'lucide-react'
 import { Pagination } from '../components/Guestbook.jsx'
 import { FormMessage } from '../components/forms.jsx'
-import { couple, formatMalaysiaDate } from '../config/event.js'
-import { invitationDirectory } from '../config/routes.js'
+import { coupleNames, formatMalaysiaDate } from '../config/event.js'
+import { invitationDirectories } from '../config/routes.js'
+import { useWedding } from '../config/WeddingContext.js'
 import { downloadFile, requestApi } from '../services/api.js'
 import '../styles/admin.css'
 
@@ -28,6 +29,7 @@ const metrics = [
 ]
 
 function Login({ unavailable, onLogin }) {
+  const wedding = useWedding()
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const submitting = useRef(false)
@@ -58,7 +60,7 @@ function Login({ unavailable, onLogin }) {
 
   return <main className="admin-login">
     <LockKeyhole size={27} aria-hidden="true" />
-    <p className="eyebrow">{couple}</p>
+    <p className="eyebrow">{coupleNames(wedding).join(' & ')}</p>
     <h1>Ruang Pentadbir</h1>
     <form onSubmit={signIn}>
       <fieldset className="form-fields" disabled={busy || unavailable}>
@@ -68,7 +70,7 @@ function Login({ unavailable, onLogin }) {
       </fieldset>
     </form>
     <FormMessage error={unavailable ? 'Akses Supabase belum dikonfigurasi.' : error} />
-    <a className="admin-back" href={import.meta.env.BASE_URL + invitationDirectory + '/'}><ArrowLeft size={16} /> Kembali ke jemputan</a>
+    <a className="admin-back" href={import.meta.env.BASE_URL + invitationDirectories[wedding.side] + '/'}><ArrowLeft size={16} /> Kembali ke jemputan</a>
   </main>
 }
 
@@ -104,6 +106,8 @@ function ModerationList({ data, busy, onDelete, onModerate }) {
 }
 
 function Dashboard({ token, onLogout }) {
+  const wedding = useWedding()
+  const adminPath = wedding.apiPrefix + '/admin'
   const [summary, setSummary] = useState(null)
   const [data, setData] = useState(null)
   const [summaryError, setSummaryError] = useState('')
@@ -132,18 +136,18 @@ function Dashboard({ token, onLogout }) {
   useEffect(() => {
     const controller = new AbortController()
     setSummaryError('')
-    requestApi('/admin/summary', { token, signal: controller.signal }).then(setSummary).catch((error) => {
+    requestApi(adminPath + '/summary', { token, signal: controller.signal }).then(setSummary).catch((error) => {
       if (!controller.signal.aborted) { setSummary(null); setSummaryError(error.message) }
     })
     return () => controller.abort()
-  }, [token, reload])
+  }, [adminPath, token, reload])
 
   useEffect(() => {
     if (!authorized) return
     const controller = new AbortController()
     setData(null)
     setListError('')
-    requestApi('/admin/' + tab + '?' + recordsQuery, { token, signal: controller.signal }).then((result) => {
+    requestApi(adminPath + '/' + tab + '?' + recordsQuery, { token, signal: controller.signal }).then((result) => {
       const lastPage = Math.max(1, Math.ceil(result.total / result.page_size))
       if (page > lastPage) setPage(lastPage)
       else setData(result)
@@ -151,7 +155,7 @@ function Dashboard({ token, onLogout }) {
       if (!controller.signal.aborted) setListError(error.message)
     })
     return () => controller.abort()
-  }, [authorized, token, tab, page, recordsQuery, reload])
+  }, [adminPath, authorized, token, tab, page, recordsQuery, reload])
 
   function changeTab(value) {
     if (tab === value) return
@@ -173,28 +177,28 @@ function Dashboard({ token, onLogout }) {
   function deleteRow(row) {
     if (!window.confirm('Padam rekod “' + row.guest_name + '”?')) return
     void perform(async () => {
-      await requestApi('/admin/' + tab + '/' + row.id, { token, method: 'DELETE' })
+      await requestApi(adminPath + '/' + tab + '/' + row.id, { token, method: 'DELETE' })
       setReload((value) => value + 1)
     })
   }
 
   function moderate(row, newStatus) {
     void perform(async () => {
-      await requestApi('/admin/guestbook/' + row.id + '/status', { token, method: 'PATCH', body: { status: newStatus } })
+      await requestApi(adminPath + '/guestbook/' + row.id + '/status', { token, method: 'PATCH', body: { status: newStatus } })
       setReload((value) => value + 1)
     })
   }
 
   function exportCsv() {
     void perform(async () => {
-      const csv = await requestApi('/admin/rsvp/export?' + exportQuery, { token, responseType: 'blob' })
-      downloadFile(csv, 'digitalkad-rsvp.csv')
+      const csv = await requestApi(adminPath + '/rsvp/export?' + exportQuery, { token, responseType: 'blob' })
+      downloadFile(csv, wedding.brideFirst ? 'digitalkad-rsvp-azreen.csv' : 'digitalkad-rsvp.csv')
     })
   }
 
   return <main className="admin-dashboard">
     <header className="admin-header">
-      <div><p className="eyebrow">{couple}</p><h1>Ruang Pentadbir</h1></div>
+      <div><p className="eyebrow">{coupleNames(wedding).join(' & ')}</p><h1>Ruang Pentadbir</h1></div>
       <button className="button button-outline" type="button" onClick={() => perform(onLogout)}><LogOut size={18} /> Log Keluar</button>
     </header>
     {actionError && <p className="admin-notice form-error" role="alert">{actionError}</p>}
@@ -240,6 +244,7 @@ function Dashboard({ token, onLogout }) {
 }
 
 export default function AdminPage() {
+  const couple = coupleNames(useWedding()).join(' & ')
   const [session, setSession] = useState(null)
   const [initializing, setInitializing] = useState(!!authClient)
   useEffect(() => {
@@ -253,7 +258,7 @@ export default function AdminPage() {
       data.subscription.unsubscribe()
       document.title = couple + ' | Jemputan Majlis Perkahwinan'
     }
-  }, [])
+  }, [couple])
 
   async function logout() {
     const { error } = await authClient.auth.signOut({ scope: 'local' })

@@ -8,6 +8,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query, Response
 from supabase import Client
 
 from ..database import get_database, read_page
+from ..events import event_prefix
 from ..models import AdminGuestbookEntry, ModerationInput, Page, RSVPEntry, Status, Summary
 from ..security import RateLimiter, require_admin
 
@@ -30,14 +31,14 @@ def filter_rsvps(query, search: str, attendance: Attendance | None):
 @router.get('/rsvp', response_model=Page[RSVPEntry])
 def list_rsvps(page: int = Query(1, ge=1, le=10000), page_size: int = Query(20, ge=1, le=100),
                search: str = Query('', max_length=150), attendance: Attendance | None = None,
-               sort: Sort = 'newest', database: Client = Depends(get_database)):
-    query = database.table('rsvp').select(RSVP_FIELDS, count='exact')
+               sort: Sort = 'newest', prefix: str = Depends(event_prefix), database: Client = Depends(get_database)):
+    query = database.table(prefix + 'rsvp').select(RSVP_FIELDS, count='exact')
     return read_page(filter_rsvps(query, search, attendance), page, page_size, newest=sort == 'newest')
 
 
 @router.get('/summary', response_model=Summary)
-def summary(database: Client = Depends(get_database)):
-    return database.rpc('rsvp_summary', {}).execute().data[0]
+def summary(prefix: str = Depends(event_prefix), database: Client = Depends(get_database)):
+    return database.rpc(prefix + 'rsvp_summary', {}).execute().data[0]
 
 
 def csv_text(value: str | None):
@@ -47,8 +48,8 @@ def csv_text(value: str | None):
     return value
 
 
-def export_batch(database, search, attendance, cursor=None):
-    query = filter_rsvps(database.table('rsvp').select(RSVP_FIELDS), search, attendance)
+def export_batch(database, prefix, search, attendance, cursor=None):
+    query = filter_rsvps(database.table(prefix + 'rsvp').select(RSVP_FIELDS), search, attendance)
     if cursor is not None:
         query = query.gt('id', cursor)
     return query.order('id').limit(200).execute().data
@@ -56,19 +57,19 @@ def export_batch(database, search, attendance, cursor=None):
 
 @router.get('/rsvp/export')
 def export_rsvps(search: str = Query('', max_length=150), attendance: Attendance | None = None,
-                 database: Client = Depends(get_database)):
+                 prefix: str = Depends(event_prefix), database: Client = Depends(get_database)):
     malaysia = ZoneInfo('Asia/Kuala_Lumpur')
     output = io.StringIO(newline='')
     output.write('\ufeff')
     writer = csv.writer(output, quoting=csv.QUOTE_ALL)
     writer.writerow(['Nama', 'Kehadiran', 'Bilangan Tetamu', 'Ucapan Peribadi', 'Masa (Malaysia)'])
-    rows = export_batch(database, search, attendance)
+    rows = export_batch(database, prefix, search, attendance)
     while rows:
         for row in rows:
             record = RSVPEntry.model_validate(row)
             writer.writerow([csv_text(record.guest_name), 'Hadir' if record.attendance else 'Tidak hadir',
                              record.guest_count, csv_text(record.message), record.created_at.astimezone(malaysia).isoformat()])
-        rows = export_batch(database, search, attendance, rows[-1]['id'])
+        rows = export_batch(database, prefix, search, attendance, rows[-1]['id'])
     return Response(output.getvalue(), media_type='text/csv',
                     headers={'Content-Disposition': 'attachment; filename="digitalkad-rsvp.csv"'})
 
@@ -81,27 +82,29 @@ def delete_record(database, table: str, record_id: UUID):
 
 
 @router.delete('/rsvp/{record_id}', status_code=204)
-def delete_rsvp(record_id: UUID, database: Client = Depends(get_database)):
-    return delete_record(database, 'rsvp', record_id)
+def delete_rsvp(record_id: UUID, prefix: str = Depends(event_prefix), database: Client = Depends(get_database)):
+    return delete_record(database, prefix + 'rsvp', record_id)
 
 
 @router.get('/guestbook', response_model=Page[AdminGuestbookEntry])
 def list_guestbook(page: int = Query(1, ge=1, le=10000), page_size: int = Query(20, ge=1, le=100),
-                   status: Status | None = None, sort: Sort = 'newest', database: Client = Depends(get_database)):
-    query = database.table('guestbook').select(GUESTBOOK_FIELDS, count='exact')
+                   status: Status | None = None, sort: Sort = 'newest', prefix: str = Depends(event_prefix),
+                   database: Client = Depends(get_database)):
+    query = database.table(prefix + 'guestbook').select(GUESTBOOK_FIELDS, count='exact')
     if status is not None:
         query = query.eq('status', status)
     return read_page(query, page, page_size, newest=sort == 'newest')
 
 
 @router.patch('/guestbook/{record_id}/status', response_model=AdminGuestbookEntry)
-def moderate_guestbook(record_id: UUID, payload: ModerationInput, database: Client = Depends(get_database)):
-    result = database.table('guestbook').update(payload.model_dump()).eq('id', str(record_id)).execute()
+def moderate_guestbook(record_id: UUID, payload: ModerationInput, prefix: str = Depends(event_prefix),
+                       database: Client = Depends(get_database)):
+    result = database.table(prefix + 'guestbook').update(payload.model_dump()).eq('id', str(record_id)).execute()
     if not result.data:
         raise HTTPException(404, 'Rekod tidak ditemui.')
     return result.data[0]
 
 
 @router.delete('/guestbook/{record_id}', status_code=204)
-def delete_guestbook(record_id: UUID, database: Client = Depends(get_database)):
-    return delete_record(database, 'guestbook', record_id)
+def delete_guestbook(record_id: UUID, prefix: str = Depends(event_prefix), database: Client = Depends(get_database)):
+    return delete_record(database, prefix + 'guestbook', record_id)

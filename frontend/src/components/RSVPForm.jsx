@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { wedding } from '../config/wedding.js'
+import { useWedding } from '../config/WeddingContext.js'
 import { formatMalaysiaDate } from '../config/event.js'
 import { requestApi } from '../services/api.js'
 import { Ornament } from './FloralDecoration.jsx'
@@ -8,6 +8,7 @@ import { FormMessage, SubmitButton, useSubmission } from './forms.jsx'
 const fullMessage = 'Tempat untuk majlis ini sudah penuh. Anda masih boleh maklumkan jika tidak dapat hadir.'
 
 export default function RSVPForm({ recipient }) {
+  const wedding = useWedding()
   const [attendance, setAttendance] = useState('')
   const [guestCount, setGuestCount] = useState(1)
   const [availability, setAvailability] = useState(null)
@@ -23,7 +24,7 @@ export default function RSVPForm({ recipient }) {
   useEffect(() => {
     const controller = new AbortController()
     const loadAvailability = () => {
-      requestApi('/rsvp/status', { signal: controller.signal }).then(setAvailability).catch(() => {
+      requestApi(wedding.apiPrefix + '/rsvp/status', { signal: controller.signal }).then(setAvailability).catch(() => {
         // Submission still checks capacity on the server if this preview is unavailable.
       })
     }
@@ -33,7 +34,7 @@ export default function RSVPForm({ recipient }) {
       controller.abort()
       window.removeEventListener('focus', loadAvailability)
     }
-  }, [revision])
+  }, [revision, wedding.apiPrefix])
 
   async function handleSubmit(event) {
     event.preventDefault()

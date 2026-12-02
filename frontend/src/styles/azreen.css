@@ -1,0 +1,91 @@
+.azreen-theme {
+  --ivory: #fbf8f2;
+  --cream: #f1ebe2;
+  --paper: #faf6f0;
+  --white-paper: #fffdf9;
+  --champagne: #cdb28b;
+  --gold: #ae875b;
+  --gold-ink: #825433;
+  --gold-line: #d9c5ac;
+  --gold-fine: #e8ddd0;
+  --brown: #654630;
+  --ink: #523726;
+  --muted: #725e4e;
+  --sage-wash: #f2eae0;
+  --olive: #6e4b34;
+  --olive-dark: #563922;
+  background: var(--cream);
+}
+
+.azreen-theme .opening {
+  background: var(--paper-grain), radial-gradient(ellipse at 50% 35%, #fbf9f5, #e8e0d4);
+}
+.azreen-theme .opening::before { border-color: #a6805833; }
+.azreen-theme .cover-card {
+  inline-size: min(100%, 39rem);
+  --floral-size: clamp(7.5rem, 42%, 14rem);
+  border-color: var(--gold-line);
+  box-shadow: 0 1rem 3rem #70533b28;
+  background: var(--white-paper);
+}
+.azreen-theme .cover-card::before,
+.azreen-theme .wedding-hero::before,
+.azreen-theme .wedding-footer::before {
+  background: var(--paper-grain), radial-gradient(ellipse at 50% 42%, var(--white-paper) 40%, #f1e8da 100%);
+}
+.azreen-theme .cover-border {
+  inset: clamp(.8rem, 3.9vw, 2.1rem);
+  border-radius: 48% 48% .6rem .6rem / 24% 24% .6rem .6rem;
+  outline: 0;
+  box-shadow: inset 0 0 0 .4rem #fffdfc90, inset 0 .65rem 1.55rem #8b654113;
+}
+.azreen-theme .cover-corner { display: none; }
+.azreen-theme .cover-content {
+  inline-size: min(100%, 29rem);
+  padding-block: clamp(5.3rem, 13vh, 6.7rem);
+}
+.azreen-theme .cover-names { font-size: clamp(4.6rem, 15vw, 7.3rem); color: var(--brown); }
+.azreen-theme .cover-card .floral--top { inset: auto auto -.35rem -.35rem; }
+.azreen-theme .cover-card .floral--bottom { inset: auto -.35rem -.35rem auto; transform: scaleX(-1); }
+.azreen-theme .cover-card .floral { opacity: .95; }
+.azreen-theme .cover-button { border-radius: 999px; outline: 0; }
+.azreen-theme .cover-button:focus-visible { outline: 2px solid var(--gold-ink); outline-offset: 4px; }
+
+.azreen-theme .wedding-hero {
+  --floral-size: clamp(6.8rem, 32%, 13rem);
+  padding-block: clamp(4rem, 11vw, 6.25rem);
+}
+.azreen-theme .wedding-hero::after {
+  border-radius: 48% 48% .6rem .6rem / 17% 17% .6rem .6rem;
+  box-shadow: inset 0 .4rem 1.35rem #8b654116;
+}
+.azreen-theme .wedding-hero .floral--top,
+.azreen-theme .wedding-footer .floral--top { transform: rotate(180deg) scaleX(-1); }
+.azreen-theme .wedding-hero .floral--bottom,
+.azreen-theme .wedding-footer .floral--bottom { transform: scaleX(-1); }
+.azreen-theme .hero-hosts { font-size: clamp(1rem, 4.45vw, 1.375rem); letter-spacing: .045em; }
+.azreen-theme .hero-hosts .hero-ampersand { font-style: italic; letter-spacing: 0; }
+.azreen-theme .hero-names {
+  padding-inline: .15em;
+  gap: .19em;
+  font: 400 clamp(1.15rem, 6.65cqi, 2.6rem)/1.2 var(--font-script);
+  color: var(--brown);
+}
+.azreen-theme .hero-names .hero-ampersand { font-size: .84em; }
+
+.azreen-theme .details-section {
+  background: var(--paper-grain), linear-gradient(#fcf9f4, #f4ece1);
+}
+.azreen-theme .details-grid { flex-direction: column; gap: var(--space-4); }
+.azreen-theme .detail h3,
+.azreen-theme .contacts h3 { font: 400 2rem/1 var(--font-script); }
+.azreen-theme .detail p { font: 600 1.15rem/1.3 var(--font-heading); letter-spacing: .055em; }
+.azreen-theme .contacts .action-row { gap: .65rem; }
+.azreen-theme .contacts a { padding: .55rem .85rem; text-align: start; }
+.azreen-theme .contacts a small { display: block; color: var(--muted); font-size: .79rem; font-variant-numeric: tabular-nums; }
+.azreen-theme .location-section .action-row { margin-block-start: var(--space-4); }
+
+@media (max-height: 34rem) and (orientation: landscape) {
+  .azreen-theme .cover-content { padding-block: var(--space-5); }
+  .azreen-theme .cover-names { font-size: 4.25rem; }
+}

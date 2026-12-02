@@ -8,6 +8,7 @@ from supabase import Client
 from supabase_auth.errors import AuthApiError
 
 from .database import get_database
+from .events import event_prefix
 
 bearer = HTTPBearer(auto_error=False)
 
@@ -18,7 +19,8 @@ def require_token(credentials: HTTPAuthorizationCredentials | None = Depends(bea
     return credentials.credentials
 
 
-def require_admin(token: str = Depends(require_token), database: Client = Depends(get_database)):
+def require_admin(prefix: str = Depends(event_prefix), token: str = Depends(require_token),
+                  database: Client = Depends(get_database)):
     try:
         identity = database.auth.get_user(token)
     except AuthApiError as error:
@@ -27,7 +29,7 @@ def require_admin(token: str = Depends(require_token), database: Client = Depend
         raise
     if not identity or not identity.user:
         raise HTTPException(401, 'Sesi log masuk tidak sah.', headers={'WWW-Authenticate': 'Bearer'})
-    allowed = database.table('admin_users').select('user_id').eq('user_id', str(identity.user.id)).limit(1).execute()
+    allowed = database.table(prefix + 'admin_users').select('user_id').eq('user_id', str(identity.user.id)).limit(1).execute()
     if not allowed.data:
         raise HTTPException(403, 'Akaun ini tiada akses pentadbir.')
 

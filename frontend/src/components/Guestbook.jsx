@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { BookOpenText, ChevronLeft, ChevronRight } from 'lucide-react'
+import { useWedding } from '../config/WeddingContext.js'
 import { formatMalaysiaDate } from '../config/event.js'
 import { requestApi } from '../services/api.js'
 import { Ornament } from './FloralDecoration.jsx'
@@ -16,6 +17,7 @@ export function Pagination({ page, pageSize, total, onChange }) {
 }
 
 export default function Guestbook({ recipient }) {
+  const { apiPrefix } = useWedding()
   const [page, setPage] = useState(1)
   const [data, setData] = useState(null)
   const [error, setError] = useState('')
@@ -26,7 +28,7 @@ export default function Guestbook({ recipient }) {
     const controller = new AbortController()
     setData(null)
     setError('')
-    requestApi('/guestbook?page=' + page, { signal: controller.signal }).then((result) => {
+    requestApi(apiPrefix + '/guestbook?page=' + page, { signal: controller.signal }).then((result) => {
       const lastPage = Math.max(1, Math.ceil(result.total / result.page_size))
       if (page > lastPage) setPage(lastPage)
       else setData(result)
@@ -34,7 +36,7 @@ export default function Guestbook({ recipient }) {
       if (!controller.signal.aborted) setError(failure.message)
     })
     return () => controller.abort()
-  }, [page, reload])
+  }, [apiPrefix, page, reload])
 
   async function handleSubmit(event) {
     event.preventDefault()

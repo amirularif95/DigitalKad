@@ -11,9 +11,8 @@ import RSVPForm from '../components/RSVPForm.jsx'
 import WeddingDetails from '../components/WeddingDetails.jsx'
 import WeddingHero from '../components/WeddingHero.jsx'
 import { recipientFromSearch } from '../config/event.js'
-import { wedding } from '../config/wedding.js'
+import { useWedding } from '../config/WeddingContext.js'
 
-const musicEnabled = wedding.features.music && !!wedding.musicFile
 const musicPreference = 'digitalkad-music'
 
 function rememberMusic(value) {
@@ -25,6 +24,8 @@ function prefersMusic() {
 }
 
 export default function WeddingPage() {
+  const wedding = useWedding()
+  const musicEnabled = wedding.features.music && !!wedding.musicFile
   const [opened, setOpened] = useState(false)
   const [covered, setCovered] = useState(true)
   const [playing, setPlaying] = useState(false)
@@ -84,13 +85,14 @@ export default function WeddingPage() {
     rememberMusic('paused')
   }
 
-  return <LazyMotion features={domAnimation} strict>
+  return <div className={wedding.brideFirst ? 'azreen-theme' : undefined}><LazyMotion features={domAnimation} strict>
     <MotionConfig reducedMotion="user">
       {opened && <div className="wedding-page" ref={invitationPage} inert={covered || undefined}>
         <main className="invitation">
           <WeddingHero recipient={recipient} focusRef={heroHeading} />
-          <Countdown />
+          {!wedding.brideFirst && <Countdown />}
           <WeddingDetails />
+          {wedding.brideFirst && <Countdown />}
           <LocationSketch />
           {wedding.features.rsvp && <RSVPForm recipient={recipient} />}
           {wedding.features.guestbook && <Guestbook recipient={recipient} />}
@@ -113,5 +115,5 @@ export default function WeddingPage() {
         {!opened && <OpeningScreen key="cover" recipient={recipient} onOpen={openInvitation} />}
       </AnimatePresence>
     </MotionConfig>
-  </LazyMotion>
+  </LazyMotion></div>
 }

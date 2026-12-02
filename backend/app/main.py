@@ -109,6 +109,6 @@ def health():
     return Health()
 
 
-app.include_router(rsvp.router, prefix='/api')
-app.include_router(guestbook.router, prefix='/api')
-app.include_router(admin.router, prefix='/api')
+for prefix in ('/api', '/api/{side}'):
+    for router in (rsvp.router, guestbook.router, admin.router):
+        app.include_router(router, prefix=prefix)

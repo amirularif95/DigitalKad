@@ -1,6 +1,8 @@
-const flower = import.meta.env.BASE_URL + 'images/floral.webp'
+import { useWedding } from '../config/WeddingContext.js'
 
 export default function FloralDecoration() {
+  const { brideFirst } = useWedding()
+  const flower = import.meta.env.BASE_URL + (brideFirst ? 'images/azreen-floral.webp' : 'images/floral.webp')
   return <div className="floral-decoration" aria-hidden="true">
     {['top', 'bottom'].map((position) => <img
       className={'floral floral--' + position} key={position} src={flower} alt=""

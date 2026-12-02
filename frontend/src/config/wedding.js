@@ -1,11 +1,17 @@
-import { invitationDirectory } from './routes.js'
+import { invitationDirectories } from './routes.js'
+
+const shareBase = 'https://amirularif95.github.io/DigitalKad/'
 
 export const wedding = Object.freeze({
+  side: 'amirul',
+  apiPrefix: '',
   groomName: 'Amirul',
   brideName: 'Azreen',
   groomFullName: "Mohamad Amirul 'Arif Bin Tajul Hasnan",
   brideFullName: 'Nurul Azreen Binti Mohd Ismail',
   hostNames: ['Tajul Hasnan Bin Mohd Nordin', 'Wan NoorHayati binti Wan Shamsudin'],
+  shareHosts: 'Tajul Hasnan Bin Mohd Nordin\n&\nWan NoorHayati Binti Wan Shamsudin',
+  hashtag: '#AmirulxAzreen',
   eventDate: '2027-04-11',
   eventDay: 'Ahad',
   timezone: 'Asia/Kuala_Lumpur',
@@ -14,11 +20,12 @@ export const wedding = Object.freeze({
   endTime: '16:00',
   venueName: 'Dewan MPKK Sayong Lembah',
   venueAddress: 'Kuala Kangsar, Perak',
-  invitationUrl: 'https://amirularif95.github.io/DigitalKad/' + invitationDirectory,
+  invitationUrl: shareBase + invitationDirectories.amirul,
   latitude: 4.7738964,
   longitude: 100.9462777,
-  groomPhone: null,
-  bridePhone: null,
+  contacts: [],
+  mapImage: 'images/sayong-map.svg',
+  shareImage: 'images/share.jpg',
   rsvpDeadline: import.meta.env?.VITE_RSVP_CLOSE_AT || null,
   musicFile: 'audio/canon-in-d.mp3',
   googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Dewan%20MPKK%20Sayong%20Lembah%20Kuala%20Kangsar%20Perak',
@@ -34,3 +41,33 @@ export const wedding = Object.freeze({
     thanks: 'Terima kasih atas kehadiran dan doa restu anda.',
   },
 })
+
+export const azreenWedding = Object.freeze({
+  ...wedding,
+  side: 'azreen',
+  apiPrefix: '/azreen',
+  brideFirst: true,
+  brideFullName: 'Nurul Azreen Bt Mohd Ismail',
+  groomFullName: "Mohamad Amirul 'Arif B Tajul Hasnan",
+  hostNames: ['ROSNAH BT MOHD SHARIFF', 'MOHD ISMAIL B MOHAMED ZAMBRI'],
+  hostConnector: 'isteri kepada allahyarham',
+  shareHosts: 'Rosnah Bt Mohd Shariff\nisteri kepada allahyarham\nMohd Ismail B Mohamed Zambri',
+  hashtag: '#AzreenxAmirul',
+  eventDate: '2027-04-10',
+  eventDay: 'Sabtu',
+  startTime: '11:00',
+  endTime: '16:00',
+  venueName: 'Dewan Belia Padang Rengas',
+  venueAddress: 'Padang Rengas, Perak',
+  invitationUrl: shareBase + invitationDirectories.azreen,
+  latitude: null,
+  longitude: null,
+  googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Dewan%20Belia%20Padang%20Rengas',
+  wazeUrl: 'https://www.waze.com/ul?q=Dewan%20Belia%20Padang%20Rengas&navigate=yes',
+  contacts: [['Rosnah', '0175708316'], ['Ayadzey', '0135016159'], ['Azreen', '0175182358']],
+  mapImage: null,
+  shareImage: 'images/azreen-share.jpg',
+  rsvpDeadline: '2027-04-11T00:00:00+08:00',
+})
+
+export const weddings = { amirul: wedding, azreen: azreenWedding }
