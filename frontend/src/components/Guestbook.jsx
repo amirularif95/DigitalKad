@@ -6,6 +6,8 @@ import { requestApi } from '../services/api.js'
 import { Ornament } from './FloralDecoration.jsx'
 import { FormMessage, SubmitButton, useSubmission } from './forms.jsx'
 
+const MESSAGE_MAX_LENGTH = 500
+
 export function Pagination({ page, pageSize, total, onChange }) {
   const lastPage = Math.max(1, Math.ceil(total / pageSize))
   if (page <= 1 && lastPage <= 1) return null
@@ -22,6 +24,7 @@ export default function Guestbook({ recipient }) {
   const [data, setData] = useState(null)
   const [error, setError] = useState('')
   const [reload, setReload] = useState(0)
+  const [messageText, setMessageText] = useState('')
   const submission = useSubmission('/guestbook')
 
   useEffect(() => {
@@ -46,7 +49,10 @@ export default function Guestbook({ recipient }) {
     const message = data.get('message').trim()
     if (!name || !message) return submission.invalid('Sila masukkan nama dan ucapan anda.')
     const posted = await submission.submit({ guest_name: name, message }, 'Terima kasih. Ucapan anda akan dipaparkan selepas diluluskan.')
-    if (posted) form.reset()
+    if (posted) {
+      form.reset()
+      setMessageText('')
+    }
   }
 
   return <section className="wedding-section guestbook-section" id="ucapan" data-nav-section tabIndex={-1} aria-labelledby="guestbook-title">
@@ -56,8 +62,9 @@ export default function Guestbook({ recipient }) {
       <form onSubmit={handleSubmit} aria-busy={!!submission.busy}>
         <fieldset className="form-fields" disabled={submission.busy}>
           <label>Nama Paparan<input name="guest_name" autoComplete="name" defaultValue={recipient} maxLength={150} required /></label>
-          <label>Ucapan dan Doa<textarea name="message" maxLength={500} rows={4} aria-describedby="public-message-help" required />
-            <small id="public-message-help">Sehingga 500 aksara. Ucapan yang diluluskan akan dipaparkan kepada semua tetamu.</small>
+          <label>Ucapan dan Doa
+            <textarea name="message" value={messageText} onChange={(event) => setMessageText(event.target.value)} maxLength={MESSAGE_MAX_LENGTH} rows={4} aria-describedby="public-message-help" required />
+            <small id="public-message-help">{MESSAGE_MAX_LENGTH - messageText.length} aksara</small>
           </label>
           <SubmitButton busy={submission.busy}>Hantar Ucapan</SubmitButton>
         </fieldset>
